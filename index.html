@@ -69,6 +69,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--bordo)}
 .pwcard{background:#fff;border-radius:22px;padding:28px 26px 24px;width:min(340px,86vw);text-align:center;
   box-shadow:0 24px 60px rgba(122,30,58,.22);border-top:6px solid var(--fucsia);transform:translateY(14px);transition:transform .35s}
 .pwbox.on .pwcard{transform:none}
+#addF input,#addF select{letter-spacing:0!important;font-size:15px!important;text-align:left!important;padding:11px 14px!important;width:100%;border-radius:12px;border:2px solid var(--fuc3);font-family:inherit}
+#addF label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.keep>*{position:relative}.del{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--papel);color:#c9b6c2;font-size:12px;line-height:24px;text-align:center;cursor:pointer;z-index:3}.del:hover{color:var(--fucsia)}.book .del,.cx .del{top:8px;transform:none}tr.keepr td:last-child{position:relative}
+.cal .d{overflow:hidden;min-width:0}
+.pwcard.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.sync{position:fixed;right:12px;bottom:12px;z-index:9;font-size:11.5px;background:#fff;border:1px solid var(--linha);color:var(--muted);border-radius:999px;padding:5px 10px;box-shadow:0 4px 10px rgba(0,0,0,.06)}
 .pwcard .lk{width:54px;height:54px;border-radius:50%;background:var(--fuc2);display:grid;place-items:center;margin:0 auto 12px}
 .pwcard h2{font-size:24px}
 .pwcard p{color:var(--muted);font-size:13.5px;margin:4px 0 16px}
@@ -458,13 +464,17 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
     <div class="pwcard">
       <div class="lk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8357C" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
       <h2>Oi, Juju ♡</h2>
-      <p>Digite sua senha para abrir o planner</p>
-      <input id="pw" type="password" inputmode="text" placeholder="••••" aria-label="Senha">
+      <p id="pwMsg">Entre com seu e-mail e senha</p>
+      <input id="em" type="email" autocomplete="email" placeholder="seu e-mail" aria-label="E-mail" style="letter-spacing:0;font-size:15px;margin-bottom:8px">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="senha" aria-label="Senha">
       <div class="row"><button class="b-soft" id="back">Voltar</button><button class="b-fuc" id="go">Entrar</button></div>
+      <button id="trocaModo" style="margin-top:12px;font-size:13px;color:var(--fucsia);font-weight:700">Primeira vez? Criar minha conta</button>
+      <div id="pwErr" style="color:#b3261e;font-size:13px;margin-top:8px;min-height:18px"></div>
     </div>
   </div>
 </div>
 
+<div class="pwbox" id="addBox" style="position:fixed;z-index:40"><div class="pwcard" style="text-align:left"><h2 id="addT" style="text-align:center">Adicionar</h2><div id="addF" style="margin-top:12px;display:grid;gap:8px"></div><div class="row"><button class="b-soft" id="addX">Cancelar</button><button class="b-fuc" id="addOk">Salvar</button></div></div></div>
 <div class="toast" id="toast"><div class="bell"><svg class="bi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><div><b>Lembrete · Dentista</b><span>amanhã às 14:30</span></div></div>
 <div class="app">
     <main>
@@ -533,22 +543,20 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
     <!-- ================= MÊS ================= -->
     <section id="mes">
       <div class="top"><div><h1>Dezembro</h1><p>provas, entregas e compromissos</p></div><button class="btn">+ data</button></div>
-      <div id="pmTop"><span class="variant">opção A · prioridades em cima</span>
+      <div id="pmTop">
         <div class="card" style="margin-bottom:16px"><h3><span class="t">Prioridades do mês</span><button class="btn alt">+ prioridade</button></h3><div class="prioM pmList"></div></div></div>
       <div class="grid">
         <div class="card c12 cal2"><div class="cal" id="cal"></div></div>
       </div>
-      <div id="pmBot" style="margin-top:16px"><span class="variant">opção B · prioridades embaixo</span>
-        <div class="grid"><div class="card c8"><h3><span class="t">Prioridades do mês</span><button class="btn alt">+ prioridade</button></h3><div class="prioM pmList" style="grid-template-columns:1fr"></div></div>
-        <div class="card c4"><h3><span class="t">Próximas datas</span></h3>
+      <div class="card" style="margin-top:16px"><h3><span class="t">Próximas datas</span></h3><div id="mesDatas">
           <div class="nextl"><div class="dt"><b>04</b>dez</div><div><b>Entrega</b><br><span class="muted">Seminário RI</span></div></div>
           <div class="nextl"><div class="dt"><b>09</b>dez</div><div><b>Prova</b><br><span class="muted">Constitucional</span></div></div>
-          <div class="nextl"><div class="dt"><b>15</b>dez</div><div><b>Prova</b><br><span class="muted">Direito Civil</span></div></div></div></div></div>
+          <div class="nextl"><div class="dt"><b>15</b>dez</div><div><b>Prova</b><br><span class="muted">Direito Civil</span></div></div></div></div>
     </section>
 
     <!-- ================= TREINO ================= -->
     <section id="treino">
-      <div class="top"><div><h1>Treino &amp; saúde</h1><p>meta: 4 a 6 vezes na semana</p></div><button class="btn">+ registrar treino</button></div>
+      <div class="top"><div><h1>Treino &amp; saúde</h1><p>meta: 4 a 6 vezes na semana</p></div><button class="btn">+ exercício</button></div>
       <div class="grid">
         <div class="card c12"><h3><span class="t">Ficha · Treino A</span><span class="tag">pernas · hoje</span></h3>
           <table class="tb"><tr><th>Exercício</th><th>Séries</th><th>Carga</th><th>Antes</th></tr>
@@ -734,6 +742,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
   </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s);
 const TABS=[["lemb","","Lembretes"],["hoje","☀️","Hoje"],["semana","🗓️","Semana"],["mes","📅","Mês"],["treino","🏋️‍♀️","Treino"],["fin","R$","Finanças"],["ciclo","🌸","Ciclo"],["leit","📚","Livros & séries"]];
@@ -842,9 +851,97 @@ $("#lch").innerHTML=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fil
 document.querySelector("#spiral").innerHTML="<i></i>".repeat(15);$("#spiral2").innerHTML="<i></i>".repeat(15);
 $("#cover").onclick=()=>{$("#pwbox").classList.add("on");setTimeout(()=>$("#pw").focus(),300)};
 $("#back").onclick=()=>$("#pwbox").classList.remove("on");
-function entrar(){$("#pwbox").classList.remove("on");$("#flip").classList.add("open");$("#bw").classList.add("open");setTimeout(()=>$("#lock").classList.add("fade"),1700);setTimeout(()=>$("#lock").style.display="none",2300)}
+function abrirCaderno(){$("#pwbox").classList.remove("on");$("#flip").classList.add("open");$("#bw").classList.add("open");setTimeout(()=>$("#lock").classList.add("fade"),1700);setTimeout(()=>$("#lock").style.display="none",2300)}
+
+// ===== adicionar / apagar itens =====
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dtBox=d=>{if(!d)return '<div class="dt"><b>—</b></div>';const x=new Date(d+"T12:00");return `<div class="dt"><b>${String(x.getDate()).padStart(2,"0")}</b>${MES[x.getMonth()]}</div>`};
+const stars=n=>"★".repeat(n)+(n<5?"<i>"+"★".repeat(5-n)+"</i>":"");
+let addCb=null;
+function pedir(titulo,campos,cb){$("#addT").textContent=titulo;$("#addF").innerHTML=campos.map((c,i)=>`<label>${c[0]}</label>`+(c[1]=="sel"?`<select data-i="${i}">${c[2].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input data-i="${i}" type="${c[1]}" ${c[2]?`value="${c[2]}"`:""}>`)).join("");addCb=cb;$("#addBox").classList.add("on");setTimeout(()=>{const f=$("#addF input");f&&f.focus()},200)}
+$("#addX").onclick=()=>$("#addBox").classList.remove("on");
+$("#addOk").onclick=()=>{const v=[...document.querySelectorAll("#addF [data-i]")].map(e=>e.value.trim());if(!v[0]){$("#addF [data-i]").focus();return}$("#addBox").classList.remove("on");addCb&&addCb(v);marcarKeep();salvar()};
+const hoje=()=>new Date().toISOString().slice(0,10);
+function ics(t,d,h){if(!d)return;const p=d.replace(/-/g,"");const hh=(h||"09:00").replace(":","")+"00";const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Juju planner//PT","BEGIN:VEVENT","UID:"+Date.now()+"@juju","DTSTAMP:"+p+"T"+hh,"DTSTART:"+p+"T"+hh,"SUMMARY:"+t,"BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:"+t,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));a.download=t.replace(/[^\w]+/g,"_")+".ics";document.body.appendChild(a);a.click();a.remove()}
+const lemHtml=(t,d,h)=>`<div class="lem" data-d="${d}" data-h="${h}">${dtBox(d)}<div style="flex:1"><b>${esc(t)}</b><br><span class="muted">${h||"dia todo"}</span></div><button class="btn alt cal-ics">+ calendário</button></div>`;
+const ACOES={
+ "lemb|+ novo":b=>pedir("Novo lembrete",[["O quê","text"],["Dia","date",hoje()],["Hora","time"]],v=>{$("#lemb .card").insertAdjacentHTML("afterbegin",lemHtml(v[0],v[1],v[2]));$("#hoje .dl").insertAdjacentHTML("beforeend",`<div class="lrow"><span class="hr">${v[2]||"—"}</span><span>${esc(v[0])}</span></div>`)}),
+ "hoje|+ lembrete":b=>ACOES["lemb|+ novo"](b),
+ "hoje|+ adicionar horário":b=>pedir("Novo horário",[["Hora","time","08:00"],["O quê","text"]],v=>{if(!v[1])return;$("#hoje .tl").insertAdjacentHTML("beforeend",`<div class="it"><b>${v[0]}</b><div class="ev2 e-n">${esc(v[1])}</div></div>`);const l=$("#hoje .tl");[...l.children].sort((a,c)=>a.querySelector("b").textContent.localeCompare(c.querySelector("b").textContent)).forEach(x=>l.appendChild(x))}),
+ "semana|+ adicionar":b=>pedir("Nova tarefa",[["Tarefa","text"]],v=>b.closest(".day").querySelector("ul.ck").insertAdjacentHTML("beforeend",`<li><span class="box"></span><span>${esc(v[0])}</span></li>`)),
+ "mes|+ data":b=>pedir("Nova data",[["O quê","text"],["Tipo","sel",["Prova","Entrega","Compromisso","Aniversário"]],["Dia","date",hoje()]],v=>{$("#mesDatas").insertAdjacentHTML("beforeend",`<div class="nextl">${dtBox(v[2])}<div><b>${esc(v[1])}</b><br><span class="muted">${esc(v[0])}</span></div></div>`)}),
+ "mes|+ prioridade":b=>pedir("Prioridade do mês",[["Prioridade","text"],["Detalhe","text"]],v=>$("#pmTop .prioM").insertAdjacentHTML("beforeend",`<div class="pm"><b>${esc(v[0])}</b><small>${esc(v[1])}</small></div>`)),
+ "treino|+ exercício":b=>pedir("Novo exercício",[["Exercício","text"],["Séries × reps","text","3×12"],["Carga","text","10 kg"]],v=>$("#treino table.tb").insertAdjacentHTML("beforeend",`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td>${esc(v[2])}</td><td>novo</td></tr>`)),
+ "treino|+ refeição":b=>pedir("Refeição",[["Refeição","sel",["café","almoço","lanche","jantar","ceia"]],["O que comeu","text"]],v=>b.closest(".card").insertAdjacentHTML("beforeend",`<div class="meal"><b>${v[0]}</b><span>${esc(v[1])}</span><span class="tg on">feito</span></div>`)),
+ "fin|+ lançamento":b=>pedir("Novo lançamento",[["Descrição","text"],["Valor (R$)","number"],["Tipo","sel",["Saída","Entrada"]],["Categoria","sel",["Moradia","Mercado","Faculdade","Transporte","Saúde & academia","Beleza & skincare","Lazer & restaurantes","Assinaturas","Compras","Entrada","Guardar"]],["Forma","sel",["pix","débito","crédito","dinheiro","transferência"]],["Dia","date",hoje()]],v=>{const n=Math.abs(parseFloat(v[1]||0));const ent=v[2]=="Entrada";const d=v[5]?v[5].split("-").reverse().slice(0,2).join("/"):"";const tr=`<tr><td>${d}</td><td>${esc(v[0])}</td><td><span class="chip">${v[3]}</span></td><td class="hide-m">${v[4]}</td><td class="r ${ent?"v-in":"v-out"}">${ent?"+ ":"− "}R$ ${n.toLocaleString("pt-BR")}</td></tr>`;["#lan-full","#lan-mini"].forEach(q=>{const t=$(q);t.rows[0].insertAdjacentHTML("afterend",tr)})}),
+ "fin|+ guardar":b=>pedir("Guardar na caixinha",[["Valor (R$)","number"]],v=>{const cx=b.closest(".cx"),val=cx.querySelector(".val"),meta=parseFloat(cx.querySelector("small").textContent.replace(/\D/g,""))||1;const atual=parseFloat(val.textContent.replace(/[^\d,]/g,"").replace(",","."))||0;const nv=atual+(parseFloat(v[0])||0);val.textContent="R$ "+nv.toLocaleString("pt-BR");const p=Math.min(100,Math.round(nv/meta*100));const r=cx.querySelector(".ring");r.style.setProperty("--p",p);r.querySelector("span").textContent=p+"%"}),
+ "fin|+ nova caixinha":b=>pedir("Nova caixinha",[["Nome","text"],["Meta (R$)","number"]],v=>{b.insertAdjacentHTML("beforebegin",`<div class="cx"><div class="ring" style="--p:0;--c:var(--fucsia)"><span>0%</span></div><b>${esc(v[0])}</b><div class="val">R$ 0</div><small>meta R$ ${(parseFloat(v[1])||0).toLocaleString("pt-BR")}</small><button class="add">+ guardar</button></div>`)}),
+ "ciclo|+ consulta":b=>pedir("Nova consulta",[["Médico / exame","text"],["Dia","date",hoje()],["Detalhe","text"]],v=>b.closest(".card").insertAdjacentHTML("beforeend",`<div class="nextl">${dtBox(v[1])}<div><b>${esc(v[0])}</b><br><span class="muted">${esc(v[2])}</span></div></div>`)),
+ "leit|+ adicionar":b=>pedir("Livro lido",[["Título","text"],["Autor","text"],["Nota (1 a 5)","sel",["5","4","3","2","1"]]],v=>{const cores=["#7A1E3A","#9b86cf","#C8357C","#8FB4D6"];$(".shelf").insertAdjacentHTML("afterbegin",`<div class="book"><div class="capa" style="background:${cores[Math.floor(Math.random()*4)]}">${esc(v[0])}</div><b>${esc(v[0])}</b><small>${esc(v[1])}</small><div class="stars">${stars(+v[2])}</div></div>`)}),
+ "leit|+ filme":b=>pedir("Filme",[["Nome","text"],["Nota","sel",["5","4","3","2","1"]]],v=>b.closest(".card").insertAdjacentHTML("beforeend",`<div class="rk"><i>★</i><span>${esc(v[0])}</span><span class="stars">${stars(+v[1])}</span></div>`)),
+ "leit|+ série":b=>pedir("Série",[["Nome","text"],["Nota","sel",["5","4","3","2","1"]]],v=>b.closest(".card").insertAdjacentHTML("beforeend",`<div class="rk"><i>★</i><span>${esc(v[0])}</span><span class="stars">${stars(+v[1])}</span></div>`))
+};
+document.addEventListener("click",e=>{
+ const ic=e.target.closest(".cal-ics");if(ic){const l=ic.closest(".lem");let d=l.dataset.d,h=l.dataset.h;if(!d){const b=l.querySelector(".dt b").textContent,m=MES.indexOf(l.querySelector(".dt").textContent.replace(/\d|—/g,"").trim());d=`2026-${String(m+1).padStart(2,"0")}-${b}`;h=(l.querySelector(".muted").textContent.match(/\d\d:\d\d/)||[""])[0]}ics(l.querySelector("b+br")?l.querySelectorAll("b")[1].textContent:l.querySelector("div[style] b").textContent,d,h);return}
+ const dl=e.target.closest(".del");if(dl){const it=dl.parentElement.tagName=="TD"?dl.closest("tr"):dl.parentElement;it.remove();salvar();return}
+ const b=e.target.closest("main button, main .cx.new");if(!b||b.onclick)return;const sec=(b.closest("section")||{}).id;const k=sec+"|"+b.textContent.trim();if(ACOES[k]){e.stopPropagation();ACOES[k](b)}
+},true);
+// listas que guardam itens
+const KEEP=["#hoje .dl","#hoje .tl","#week ul.ck","#pmTop .prioM","#mesDatas","#treino table.tb","#treino .card:has(.meal)","#lan-full","#lan-mini","#caixas","#ciclo .card:has(.nextl)","#leit .shelf","#leit .cols2 .card","#lemb .card"];
+function keepEls(){return KEEP.flatMap(q=>[...document.querySelectorAll(q)])}
+function marcarKeep(){keepEls().forEach(c=>{c.classList.add("keep");const items=c.tagName=="TABLE"?[...c.rows].slice(1).map(r=>r.cells[r.cells.length-1]):[...c.children].filter(x=>/lrow|it|lem|nextl|pm|meal|rk|book|cx/.test(x.className)&&!x.classList.contains("new")||x.tagName=="LI");items.forEach(x=>{if(!x.querySelector(":scope>.del"))x.insertAdjacentHTML("beforeend",'<span class="del" title="apagar">✕</span>')})})}
+marcarKeep();
+// ===== conta, senha e salvamento =====
+const SB=window.supabase&&window.supabase.createClient("https://wahgvzxnltwkfkgiyewr.supabase.co","sb_publishable_xTBbV2kwEvbmuD4EJwDkbQ_Q4C3rhJD");
+let modo="entrar",user=null,carregando=false;
+const LS="jujuPlannerDados";
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const SEL_V='main input:not([type=password]):not([type=email]):not(.keep *),main textarea:not(.keep *)';
+const SEL_C='main .tg:not(.keep *), main .hab span, main .ck:not(.tl2):not(.keep) li, main .tdays div';
+function coletar(){const st={TK,ml,v:[],c:[],k:keepEls().map(e=>e.innerHTML),ord:[...document.querySelectorAll("#board>.blk")].map(b=>b.dataset.id)};
+ document.querySelectorAll(SEL_V).forEach(e=>st.v.push(e.value));
+ document.querySelectorAll(SEL_C).forEach(e=>st.c.push(e.classList.contains("on")||e.classList.contains("done")?1:0));return st}
+function aplicar(st){if(!st)return;carregando=true;
+ if(st.TK){TK.vida=st.TK.vida||[];TK.trab=st.TK.trab||[];rA("vida");rA("trab")}
+ if(typeof st.ml==="number"){ml=st.ml;rL()}
+ if(st.k){const ks=keepEls();st.k.forEach((h,i)=>{if(ks[i])ks[i].innerHTML=h});marcarKeep()}
+ if(st.ord){const bd=$("#board");st.ord.forEach(id=>{const b=bd.querySelector(`.blk[data-id="${id}"]`);if(b)bd.appendChild(b)})}
+ const vs=document.querySelectorAll(SEL_V);(st.v||[]).forEach((v,i)=>{if(vs[i])vs[i].value=v});
+ const cs=document.querySelectorAll(SEL_C);(st.c||[]).forEach((v,i)=>{const e=cs[i];if(!e||e.classList.contains("ring"))return;const k=e.tagName=="LI"?"done":"on";e.classList.toggle(k,!!v)});
+ carregando=false}
+let tSave=null;const syncEl=document.createElement("div");syncEl.className="sync";syncEl.textContent="salvo ✓";document.body.appendChild(syncEl);syncEl.style.display="none";
+function salvar(){if(carregando)return;clearTimeout(tSave);syncEl.textContent="salvando…";tSave=setTimeout(async()=>{const st=coletar();lsSet(LS,JSON.stringify(st));
+ if(SB&&user){const {error}=await SB.from("juju_planner_docs").upsert({user_id:user.id,data:st,updated_at:new Date().toISOString()});syncEl.textContent=error?"salvo no aparelho (sem internet)":"salvo e sincronizado ✓"}else syncEl.textContent="salvo ✓"},700)}
+document.addEventListener("click",e=>{if(e.target.closest(".del,.cal-ics"))return;const td=e.target.closest(".tdays div");if(td)td.classList.toggle("on");const li=e.target.closest("main .ck:not(.tl2) li");if(li)li.classList.toggle("done");if(e.target.closest("main"))salvar()});
+document.addEventListener("input",e=>{if(e.target.closest("main"))salvar()});
+document.addEventListener("submit",()=>setTimeout(salvar,50));
+async function carregarNuvem(){let st=null;try{st=JSON.parse(lsGet(LS))}catch(e){}
+ if(SB&&user){const {data}=await SB.from("juju_planner_docs").select("data").eq("user_id",user.id).maybeSingle();if(data&&data.data)st=data.data}
+ aplicar(st);syncEl.style.display="block";syncEl.textContent=user?"sincronizado ✓":"salvo no aparelho"}
+// sincronização automática entre aparelhos
+let ultimaEdicao=0;document.addEventListener("input",()=>ultimaEdicao=Date.now());document.addEventListener("click",()=>ultimaEdicao=Date.now());
+async function puxar(){if(!SB||!user||Date.now()-ultimaEdicao<4000||document.querySelector("#addBox.on"))return;const {data}=await SB.from("juju_planner_docs").select("data,updated_at").eq("user_id",user.id).maybeSingle();if(data&&data.data&&data.updated_at!==window._ultimoSync){window._ultimoSync=data.updated_at;aplicar(data.data);lsSet(LS,JSON.stringify(data.data))}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)puxar()});window.addEventListener("focus",puxar);setInterval(puxar,15000);
+function erro(m){$("#pwErr").textContent=m;const c=document.querySelector(".pwcard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
+async function entrar(){const em=$("#em").value.trim(),pw=$("#pw").value;$("#pwErr").textContent="";
+ if(!SB){erro("Sem internet. Conecte e tente de novo.");return}
+ if(!em||pw.length<6){erro("Preencha o e-mail e uma senha de pelo menos 6 caracteres.");return}
+ $("#go").disabled=true;$("#go").textContent="…";
+ try{if(modo==="criar"){const {data,error}=await SB.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin}});if(error)throw error;
+   if(!data.session){$("#pwMsg").textContent="Conta criada! Abra o e-mail de confirmação que enviamos, toque no link e depois volte aqui para entrar.";setModo("entrar");return}
+   user=data.user}
+  else{const {data,error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error)throw error;user=data.user}
+  lsSet("jujuEmail",em);$("#pw").value="";await carregarNuvem();abrirCaderno()}
+ catch(e){const m=(e.message||"").toLowerCase();erro(m.includes("invalid")?"E-mail ou senha incorretos.":m.includes("confirm")?"Confirme seu e-mail antes de entrar.":m.includes("registered")?"Esse e-mail já tem conta. Toque em Entrar.":"Não deu certo: "+e.message)}
+ finally{$("#go").disabled=false;$("#go").textContent=modo==="criar"?"Criar conta":"Entrar"}}
+function setModo(m){modo=m;$("#go").textContent=m==="criar"?"Criar conta":"Entrar";$("#trocaModo").textContent=m==="criar"?"Já tenho conta. Entrar":"Primeira vez? Criar minha conta";$("#pw").autocomplete=m==="criar"?"new-password":"current-password"}
+$("#trocaModo").onclick=()=>setModo(modo==="criar"?"entrar":"criar");
+{const e=lsGet("jujuEmail");if(e)$("#em").value=e;else setModo("criar")}
 $("#go").onclick=entrar;$("#pw").onkeydown=e=>{if(e.key==="Enter")entrar()};
-if(location.search.includes("open"))$("#lock").style.display="none";
+
 </script>
 </body>
 </html>
