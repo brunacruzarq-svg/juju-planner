@@ -157,6 +157,8 @@ main{padding:22px 30px 90px;max-width:1180px;margin:0 auto;min-width:0}
 .tdays.big div{padding:22px 0;font-size:15px;font-weight:600}
 .tdays.big div small{display:block;font-size:11px;font-weight:400;opacity:.8}
 @media (max-width:760px){.cols2{grid-template-columns:1fr}.banner{height:140px!important}.lab{width:250px;height:112px}.lab b{font-size:34px!important}.cover .lab{width:270px;height:128px}}
+#renova{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--bordo);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 28px rgba(80,20,50,.35);font-size:14px;line-height:1.45;max-width:640px;margin:0 auto}#renova.on{display:block}#renova b{display:block;margin-bottom:2px}#renova button{margin-top:10px;background:#fff;color:var(--bordo);border-radius:999px;padding:7px 16px;font-weight:700}.arr.off{opacity:.3;pointer-events:none}
+#mes .top{flex-wrap:wrap}#mes .top>div:first-child{min-width:0;flex:1 1 140px}#mes .cal2{overflow:hidden}
 .dnav{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px;margin-bottom:12px}
 .arr{width:40px;height:40px;border-radius:50%;background:var(--fuc2);color:var(--fucsia);font-size:22px;flex:none}
 .dlab{flex:1;text-align:center}.dlab b{display:block;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--bordo)}.dlab small{color:var(--fucsia);font-size:12px}
@@ -451,7 +453,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
 <!-- ================= CAPA ================= -->
 <div id="lock">
   <div class="book-wrap" id="bw">
-    <div class="page"><div class="spiral" id="spiral2"></div><div class="pg-in"><small>segunda-feira, 30 de novembro</small><em>Bom dia, Juju ♡</em></div></div>
+    <div class="page"><div class="spiral" id="spiral2"></div><div class="pg-in"><small id="capaData">hoje</small><em id="capaOi">Bom dia, Juju ♡</em></div></div>
     <div class="flip" id="flip"><div class="cback"></div>
     <div class="cover" id="cover" role="button" aria-label="Abrir planner">
       <div class="spiral" id="spiral"></div>
@@ -482,8 +484,9 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
     <div class="tabsbar" id="tabsbar"></div>
 
     <!-- ================= HOJE ================= -->
+    <div id="renova"><b id="renTit"></b><span>Para atualizar para 2028 há uma taxa de R$ 10 (pode ser um valor maior se você quiser mudar o layout). Fale com a Turim no Instagram @use.turim.</span><br><button id="renOk">Entendi</button></div>
     <section id="hoje" class="on">
-      <div class="dnav"><button class="arr" id="dPrev">‹</button><div class="dlab"><b id="dTxt">segunda-feira, 30 de novembro</b><small id="dFoco">foco do dia: terminar o seminário de RI</small></div><button class="arr" id="dNext">›</button><button class="btn" id="dHoje">Hoje</button><button class="btn alt" id="orgBtn">Organizar</button></div>
+      <div class="dnav"><button class="arr" id="dPrev">‹</button><div class="dlab"><b id="dTxt">hoje</b><small id="dFoco">foco do dia: terminar o seminário de RI</small></div><button class="arr" id="dNext">›</button><button class="btn" id="dHoje">Hoje</button><button class="btn alt" id="orgBtn">Organizar</button></div>
       <div class="wstrip" id="wstrip" style="margin-bottom:16px"></div>
       <div class="orgTip" id="orgTip">Arraste os blocos pela alça ⠿ para mudar a ordem. Toque em "Pronto" para salvar.</div>
       <div id="board"></div>
@@ -525,7 +528,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
 
     <!-- ================= SEMANA ================= -->
     <section id="semana">
-      <div class="top"><div><h1>Semana</h1><p>30 nov – 6 dez</p></div></div>
+      <div class="top"><div><h1>Semana</h1><p id="semRange"></p></div></div>
       <div class="grid" style="margin-bottom:16px">
         <div class="card c4"><h3><span class="t">Metas da semana</span></h3><ul class="ck"><li class="done"><span class="box"></span><span>Treinar 5x</span></li><li><span class="box"></span><span>Terminar Seminário RI</span></li><li><span class="box"></span><span>Ler 100 páginas</span></li></ul></div>
         <div class="card c4"><h3><span class="t">Hábitos da semana</span></h3><div id="habW"></div></div>
@@ -542,7 +545,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
 
     <!-- ================= MÊS ================= -->
     <section id="mes">
-      <div class="top"><div><h1>Dezembro</h1><p>provas, entregas e compromissos</p></div><button class="btn">+ data</button></div>
+      <div class="top"><div><h1 id="mesTit">Mês</h1><p>provas, entregas e compromissos</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="arr" id="mPrev">‹</button><button class="arr" id="mNext">›</button><button class="btn alt" id="mHoje">Hoje</button><button class="btn">+ data</button></div></div>
       <div id="pmTop">
         <div class="card" style="margin-bottom:16px"><h3><span class="t">Prioridades do mês</span><button class="btn alt">+ prioridade</button></h3><div class="prioM pmList"></div></div></div>
       <div class="grid">
@@ -590,7 +593,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
 
     <!-- ================= FINANÇAS ================= -->
     <section id="fin">
-      <div class="top"><div><h1>Finanças</h1><p>novembro de 2026</p></div><button class="btn">+ lançamento</button></div>
+      <div class="top"><div><h1>Finanças</h1><p class="mAno"></p></div><button class="btn">+ lançamento</button></div>
       <div class="subtabs" id="fsub">
         <button data-f="fmes" class="on">Mês</button><button data-f="flan">Lançamentos</button><button data-f="fcx">Caixinhas</button><button data-f="fano">Ano</button>
       </div>
@@ -634,7 +637,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
 
       <!-- LANÇAMENTOS -->
       <div class="fsec" id="flan">
-        <div class="card"><h3><span class="t">Todos os lançamentos</span><span class="tag">novembro</span></h3>
+        <div class="card"><h3><span class="t">Todos os lançamentos</span><span class="tag mNome"></span></h3>
           <div style="margin-bottom:10px"><span class="pill on">todos</span><span class="pill">entradas</span><span class="pill">saídas</span><span class="pill">pix</span><span class="pill">crédito</span><span class="pill">débito</span></div>
           <div class="scroll"><table class="tb" id="lan-full"></table></div>
         </div>
@@ -644,7 +647,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
       <div class="fsec" id="fcx">
         <div class="kpis">
           <div class="kpi" style="--k:var(--fucsia)"><small>Total guardado</small><b>R$ 6.050</b><span>em 4 caixinhas</span></div>
-          <div class="kpi" style="--k:var(--azul3)"><small>Guardado em 2026</small><b>R$ 5.300</b><span class="up">meta R$ 8.000</span></div>
+          <div class="kpi" style="--k:var(--azul3)"><small>Guardado em <span class="yr"></span></small><b>R$ 5.300</b><span class="up">meta R$ 8.000</span></div>
           <div class="kpi" style="--k:var(--bordo)"><small>Rendimento</small><b>R$ 312</b><span>no ano</span></div>
           <div class="kpi" style="--k:#9b86cf"><small>Próximo depósito</small><b>05/12</b><span>R$ 400 automático</span></div>
         </div>
@@ -660,12 +663,12 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
           <div class="kpi" style="--k:#9b86cf"><small>Maior gasto</small><b>Faculdade</b><span>R$ 9.790 no ano</span></div>
         </div>
         <div class="grid">
-          <div class="card c8"><h3><span class="t">Entradas x saídas · 2026</span><span class="tag">mês a mês</span></h3>
+          <div class="card c8"><h3><span class="t">Entradas x saídas · <span class="yr"></span></span><span class="tag">mês a mês</span></h3>
             <div class="chart" id="chart"></div>
             <div class="mlab"><span>jan</span><span>fev</span><span>mar</span><span>abr</span><span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span>dez</span></div>
             <div class="legend"><span><i style="background:var(--azul)"></i>entradas</span><span><i style="background:var(--fucsia)"></i>saídas</span><span><i style="background:#eee;border:1px dashed #ccc"></i>planejado</span></div>
           </div>
-          <div class="card c4"><h3><span class="t">Metas de 2026</span></h3>
+          <div class="card c4"><h3><span class="t">Metas de <span class="yr"></span></span></h3>
             <div class="cat"><div class="ico">🛟</div><div><div class="nm">Reserva de emergência</div><div class="bar"><i class="ok" style="width:42%"></i></div></div><div class="vl"><b>42%</b></div></div>
             <div class="cat"><div class="ico">✈️</div><div><div class="nm">Viagem de férias</div><div class="bar"><i style="width:55%"></i></div></div><div class="vl"><b>55%</b></div></div>
             <div class="cat"><div class="ico">🎓</div><div><div class="nm">Quitar faculdade sem atraso</div><div class="bar"><i class="ok" style="width:92%"></i></div></div><div class="vl"><b>11/12</b></div></div>
@@ -688,7 +691,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
     <section id="ciclo">
       <div class="top"><div><h1>Ciclo</h1><p>acompanhamento do mês</p></div></div>
       <div class="grid">
-        <div class="card c8"><h3><span class="t">Novembro</span><span class="tag">ciclo de 28 dias</span></h3><div class="ciclo" id="cicloDias"></div>
+        <div class="card c8"><h3><span class="t mNome2"></span><span class="tag">ciclo de 28 dias</span></h3><div class="ciclo" id="cicloDias"></div>
           <p style="margin-top:12px"><span class="pill" style="background:var(--bordo);color:#fff">menstruação</span><span class="pill" style="background:var(--lav)">período fértil</span><span class="pill" style="box-shadow:inset 0 0 0 2px var(--fucsia)">RS · relação</span></p>
         </div>
         <div class="card c4"><h3><span class="t">Como estou</span></h3>
@@ -706,7 +709,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
           <div class="nextl"><div class="dt"><b>03</b>fev</div><div><b>Exames de sangue</b><br><span class="muted">levar pedido</span></div></div>
           <div class="nextl"><div class="dt"><b>20</b>ago</div><div><b>Última consulta</b><br><span class="muted">preventivo ok</span></div></div>
         </div>
-        <div class="card c12"><h3><span class="t">Resumo do ano</span><span class="tag">2026</span></h3>
+        <div class="card c12"><h3><span class="t">Resumo do ano</span><span class="tag yr"></span></h3>
           <div class="hs" style="margin-bottom:14px"><div><b>28 dias</b><small>ciclo médio</small></div><div><b>5 dias</b><small>menstruação média</small></div><div><b>4 de 11</b><small>meses com cólica</small></div><div><b>12/12</b><small>próxima menstruação</small></div></div>
           <div class="mb" id="mb"></div><p class="muted" style="margin-top:6px">duração da menstruação por mês</p>
         </div>
@@ -715,7 +718,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
 
     <!-- ================= LEITURA ================= -->
     <section id="leit">
-      <div class="top"><div><h1>Livros &amp; séries</h1><p>o que li e assisti em 2026</p></div><button class="btn">+ adicionar</button></div>
+      <div class="top"><div><h1>Livros &amp; séries</h1><p>o que li e assisti em <span class="yr"></span></p></div><button class="btn">+ adicionar</button></div>
       <div class="shelf">
         <div class="book"><div class="capa" style="background:#7A1E3A">capa</div><b>Livro 1</b><small>autor</small><div class="stars">★★★★★</div></div>
         <div class="book"><div class="capa" style="background:#9b86cf">capa</div><b>Livro 2</b><small>autor</small><div class="stars">★★★★<i>★</i></div></div>
@@ -756,24 +759,75 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.g
 document.querySelectorAll("#fsub button").forEach(b=>b.onclick=()=>fshow(b.dataset.f));
 
 // faixa da semana (home)
-$("#wstrip").innerHTML=[["seg",30,1,1],["ter",1,0,1],["qua",2,0,1],["qui",3,0,0],["sex",4,0,1],["sáb",5,0,0],["dom",6,0,0]]
-  .map(d=>`<div class="${d[2]?"on":""} ${d[3]&&!d[2]?"dot":""}">${d[0]}<b>${d[1]}</b></div>`).join("");
 
 // semana
-const dias=[["Seg","30"],["Ter","1"],["Qua","2"],["Qui","3"],["Sex","4"],["Sáb","5"],["Dom","6"]];
+const dias=[["Seg"],["Ter"],["Qua"],["Qui"],["Sex"],["Sáb"],["Dom"]];
 const evs={0:[["g","07h treino"],["t","09h trabalho"],["f","19h aula"]],1:[["g","07h treino"],["t","trabalho"],["f","19h aula"]],2:[["t","trabalho"],["n","14:30 dentista"],["f","19h aula"]],3:[["g","07h treino"],["t","trabalho"],["f","19h aula"]],4:[["t","trabalho"],["g","entrega Seminário RI"]],5:[["g","treino"],["n","mercado"]],6:[["n","descanso"]]};
 const tasks=[["Responder e-mails","Lavar louça"],["Revisar slides"],["Dentista 14:30","Mercado"],["Ler doutrina de Constitucional"],["Entregar Seminário RI"],["Faxina leve"],["Planejar semana"]];
-$("#week").innerHTML=dias.map((d,i)=>`<div class="day ${i==0?"hj":""}"><h4>${d[0]}<small>${d[1]} ${i<6?"dez":""}</small></h4><div class="sub">agenda</div>${evs[i].map(e=>`<div class="ev e-${e[0]}">${e[1]}</div>`).join("")}<div class="sub">tarefas</div><ul class="ck">${tasks[i].map((t,k)=>`<li class="${i==0&&k==0?"done":""}"><span class="box"></span><span>${t}</span></li>`).join("")}</ul><div class="sub">hábitos</div><div class="hab">${["água","skin","treino"].map((h,k)=>`<span class="${i<1||(i==1&&k!=1)?"on":""}" title="${h}">${h[0].toUpperCase()}</span>`).join("")}</div><button class="addmini">+ adicionar</button></div>`).join("");
+$("#week").innerHTML=dias.map((d,i)=>`<div class="day"><h4>${d[0]}<small></small></h4><div class="sub">agenda</div>${evs[i].map(e=>`<div class="ev e-${e[0]}">${e[1]}</div>`).join("")}<div class="sub">tarefas</div><ul class="ck">${tasks[i].map((t,k)=>`<li class="${i==0&&k==0?"done":""}"><span class="box"></span><span>${t}</span></li>`).join("")}</ul><div class="sub">hábitos</div><div class="hab">${["água","skin","treino"].map((h,k)=>`<span class="${i<1||(i==1&&k!=1)?"on":""}" title="${h}">${h[0].toUpperCase()}</span>`).join("")}</div><button class="addmini">+ adicionar</button></div>`).join("");
 $("#habW").innerHTML=[["Água 2 L",3],["Skincare",4],["Treino",3],["Ler",2]].map(h=>`<div class="cat" style="grid-template-columns:1fr auto"><div><div class="nm">${h[0]}</div><div class="bar"><i style="width:${h[1]/7*100}%"></i></div></div><div class="vl"><b>${h[1]}/7</b></div></div>`).join("");
 
 // mês
 const marks={4:["e","Seminário RI"],9:["p","Constitucional"],15:["p","Direito Civil"],20:["c","Confra"]};
-let h=["dom","seg","ter","qua","qui","sex","sáb"].map(d=>`<div class="dw">${d}</div>`).join("")+`<div class="d x">29</div><div class="d x">30</div>`;
-for(let d=1;d<=31;d++){const m=marks[d];h+=`<div class="d">${d}${m?`<span class="dot2 ${m[0]}">${m[1]}</span>`:""}</div>`}
-$("#cal").innerHTML=h+`<div class="d x">1</div><div class="d x">2</div>`;
+// ---- datas automáticas (seguem o relógio do aparelho) ----
+const HJ=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const ML=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],MA=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],SD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const LIM=new Date(2027,11,31),MIN=new Date(2026,0,1);
+let mesRef=new Date(Math.min(HJ(),LIM));mesRef=new Date(mesRef.getFullYear(),mesRef.getMonth(),1);
+const segunda=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const DOTS=[1,1,1,0,1,0,0],ABR=["seg","ter","qua","qui","sex","sáb","dom"];
+function pintarDatas(){
+  const t=HJ(),a=t.getFullYear(),h=new Date().getHours();
+  $("#capaOi").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+", Juju ♡";
+  $("#capaData").textContent=SD[t.getDay()]+", "+t.getDate()+" de "+ML[t.getMonth()];
+  document.querySelectorAll(".yr").forEach(e=>e.textContent=a);
+  document.querySelectorAll(".mAno").forEach(e=>e.textContent=ML[t.getMonth()]+" de "+a);
+  document.querySelectorAll(".mNome").forEach(e=>e.textContent=ML[t.getMonth()]);
+  document.querySelectorAll(".mNome2").forEach(e=>e.textContent=cap(ML[t.getMonth()]));
+  const n=new Date(a,t.getMonth()+1,0).getDate();
+  $("#cicloDias").innerHTML=Array.from({length:n},(_,i)=>{const d=i+1;return`<span class="${d>=3&&d<=7?"m":d>=14&&d<=19?"fe":""} ${[10,16,24].includes(d)?"rs":""}">${d}</span>`}).join("");
+}
+function pintarSemanaHome(){
+  const s=segunda(dia);
+  $("#wstrip").innerHTML=ABR.map((nm,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);const on=iso(d)==iso(dia);return`<div class="${on?"on":""} ${DOTS[i]&&!on?"dot":""}">${nm}<b>${d.getDate()}</b></div>`}).join("");
+}
+function pintarSemana(){
+  const s=segunda(HJ()),f=new Date(s);f.setDate(s.getDate()+6);
+  $("#semRange").textContent=s.getDate()+" "+MA[s.getMonth()]+" – "+f.getDate()+" "+MA[f.getMonth()];
+  const hj=iso(HJ());
+  document.querySelectorAll("#week .day").forEach((el,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);el.classList.toggle("hj",iso(d)==hj);el.querySelector("h4 small").textContent=d.getDate()+" "+MA[d.getMonth()]});
+}
+function pintarMes(){
+  const a=mesRef.getFullYear(),m=mesRef.getMonth(),t=HJ();
+  $("#mesTit").textContent=cap(ML[m])+(a!=t.getFullYear()?" "+a:"");
+  let h=["dom","seg","ter","qua","qui","sex","sáb"].map(d=>`<div class="dw">${d}</div>`).join("");
+  const ini=new Date(a,m,1).getDay(),n=new Date(a,m+1,0).getDate(),ant=new Date(a,m,0).getDate();
+  for(let i=ini-1;i>=0;i--)h+=`<div class="d x">${ant-i}</div>`;
+  for(let d=1;d<=n;d++){const mk=(a==2026&&m==11)?marks[d]:null,isH=a==t.getFullYear()&&m==t.getMonth()&&d==t.getDate();h+=`<div class="d"${isH?' style="outline:2px solid var(--fucsia);outline-offset:-2px"':""}>${d}${mk?`<span class="dot2 ${mk[0]}">${mk[1]}</span>`:""}</div>`}
+  const rest=(7-((ini+n)%7))%7;for(let i=1;i<=rest;i++)h+=`<div class="d x">${i}</div>`;
+  $("#cal").innerHTML=h;
+  $("#mPrev").classList.toggle("off",new Date(a,m-1,1)<MIN);$("#mNext").classList.toggle("off",false);
+}
+$("#mPrev").onclick=()=>{const n=new Date(mesRef.getFullYear(),mesRef.getMonth()-1,1);if(n>=MIN){mesRef=n;pintarMes()}};
+$("#mNext").onclick=()=>{const n=new Date(mesRef.getFullYear(),mesRef.getMonth()+1,1);if(n<=LIM){mesRef=n;pintarMes()}else avisoRenova(true)};
+$("#mHoje").onclick=()=>{const x=new Date(Math.min(HJ(),LIM));mesRef=new Date(x.getFullYear(),x.getMonth(),1);pintarMes()};
+let renFechado=false;
+function avisoRenova(forcar){
+  const t=HJ(),el=$("#renova");
+  const fim=t>LIM,perto=t>=new Date(2027,11,1);
+  if(!(forcar||fim||perto)){el.classList.remove("on");return}
+  if(renFechado&&!forcar){return}
+  $("#renTit").textContent=fim?"Seu planner de 2027 chegou ao fim":(forcar&&!perto?"O planner vai até dezembro de 2027":"Seu planner vai até 31 de dezembro de 2027");
+  el.classList.add("on");
+}
+$("#renOk").onclick=()=>{renFechado=true;$("#renova").classList.remove("on")};
+function atualizarDatas(){pintarDatas();pintarSemana();pintarMes();setD();avisoRenova()}
+let _diaVisto=iso(HJ());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&iso(HJ())!=_diaVisto){_diaVisto=iso(HJ());dia=HJ();mesRef=new Date(HJ().getFullYear(),HJ().getMonth(),1);atualizarDatas()}});
 
 // ciclo
-$("#cicloDias").innerHTML=Array.from({length:30},(_,i)=>{const d=i+1;return`<span class="${d>=3&&d<=7?"m":d>=14&&d<=19?"fe":""} ${[10,16,24].includes(d)?"rs":""}">${d}</span>`}).join("");
 
 // ---- finanças ----
 const brl=v=>"R$ "+v.toLocaleString("pt-BR");
@@ -834,8 +888,8 @@ document.querySelectorAll(".area").forEach(el=>{const a=el.dataset.a;rA(a);
  el.querySelector(".addt").onsubmit=e=>{e.preventDefault();const i=e.target.querySelector("input");if(i.value.trim()){TK[a].push([i.value.trim(),0]);i.value="";rA(a)}}});
 document.querySelectorAll(".opts").forEach(o=>o.onclick=e=>{if(!e.target.classList.contains("tg"))return;if(o.hasAttribute("data-one"))o.querySelectorAll(".tg").forEach(t=>t!==e.target&&t.classList.remove("on"));e.target.classList.toggle("on")});
 const DN=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],MN=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-let dia=new Date(2026,10,30);const setD=()=>$("#dTxt").textContent=`${DN[dia.getDay()]}, ${dia.getDate()} de ${MN[dia.getMonth()]}`;
-$("#dPrev").onclick=()=>{dia.setDate(dia.getDate()-1);setD()};$("#dNext").onclick=()=>{dia.setDate(dia.getDate()+1);setD()};$("#dHoje").onclick=()=>{dia=new Date(2026,10,30);setD()};
+let dia=HJ();const setD=()=>{$("#dTxt").textContent=`${DN[dia.getDay()]}, ${dia.getDate()} de ${MN[dia.getMonth()]}${dia.getFullYear()!=HJ().getFullYear()?" de "+dia.getFullYear():""}`;pintarSemanaHome()};
+$("#dPrev").onclick=()=>{dia.setDate(dia.getDate()-1);setD()};$("#dNext").onclick=()=>{if(dia<LIM){dia.setDate(dia.getDate()+1);setD()}else avisoRenova(true)};$("#dHoje").onclick=()=>{dia=HJ();setD()};atualizarDatas();
 // rituais checklist
 $("#pil").innerHTML=Array.from({length:21},(_,i)=>`<span class="${i<18?"on":""}">${i+1}</span>`).join("");
 $("#mb").innerHTML=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"].map((m,i)=>`<div><span><i style="height:${i<11?[5,4,5,6,5,5,4,5,5,6,5][i]*14:0}%"></i></span>${m}</div>`).join("");
@@ -862,7 +916,7 @@ let addCb=null;
 function pedir(titulo,campos,cb){$("#addT").textContent=titulo;$("#addF").innerHTML=campos.map((c,i)=>`<label>${c[0]}</label>`+(c[1]=="sel"?`<select data-i="${i}">${c[2].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input data-i="${i}" type="${c[1]}" ${c[2]?`value="${c[2]}"`:""}>`)).join("");addCb=cb;$("#addBox").classList.add("on");setTimeout(()=>{const f=$("#addF input");f&&f.focus()},200)}
 $("#addX").onclick=()=>$("#addBox").classList.remove("on");
 $("#addOk").onclick=()=>{const v=[...document.querySelectorAll("#addF [data-i]")].map(e=>e.value.trim());if(!v[0]){$("#addF [data-i]").focus();return}$("#addBox").classList.remove("on");addCb&&addCb(v);marcarKeep();salvar()};
-const hoje=()=>new Date().toISOString().slice(0,10);
+const hoje=()=>iso(HJ());
 function ics(t,d,h){if(!d)return;const p=d.replace(/-/g,"");const hh=(h||"09:00").replace(":","")+"00";const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Juju planner//PT","BEGIN:VEVENT","UID:"+Date.now()+"@juju","DTSTAMP:"+p+"T"+hh,"DTSTART:"+p+"T"+hh,"SUMMARY:"+t,"BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:"+t,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));a.download=t.replace(/[^\w]+/g,"_")+".ics";document.body.appendChild(a);a.click();a.remove()}
 const lemHtml=(t,d,h)=>`<div class="lem" data-d="${d}" data-h="${h}">${dtBox(d)}<div style="flex:1"><b>${esc(t)}</b><br><span class="muted">${h||"dia todo"}</span></div><button class="btn alt cal-ics">+ calendário</button></div>`;
@@ -884,7 +938,7 @@ const ACOES={
  "leit|+ série":b=>pedir("Série",[["Nome","text"],["Nota","sel",["5","4","3","2","1"]]],v=>b.closest(".card").insertAdjacentHTML("beforeend",`<div class="rk"><i>★</i><span>${esc(v[0])}</span><span class="stars">${stars(+v[1])}</span></div>`))
 };
 document.addEventListener("click",e=>{
- const ic=e.target.closest(".cal-ics");if(ic){const l=ic.closest(".lem");let d=l.dataset.d,h=l.dataset.h;if(!d){const b=l.querySelector(".dt b").textContent,m=MES.indexOf(l.querySelector(".dt").textContent.replace(/\d|—/g,"").trim());d=`2026-${String(m+1).padStart(2,"0")}-${b}`;h=(l.querySelector(".muted").textContent.match(/\d\d:\d\d/)||[""])[0]}ics(l.querySelector("b+br")?l.querySelectorAll("b")[1].textContent:l.querySelector("div[style] b").textContent,d,h);return}
+ const ic=e.target.closest(".cal-ics");if(ic){const l=ic.closest(".lem");let d=l.dataset.d,h=l.dataset.h;if(!d){const b=l.querySelector(".dt b").textContent,m=MES.indexOf(l.querySelector(".dt").textContent.replace(/\d|—/g,"").trim());d=`${HJ().getFullYear()}-${String(m+1).padStart(2,"0")}-${String(b).padStart(2,"0")}`;h=(l.querySelector(".muted").textContent.match(/\d\d:\d\d/)||[""])[0]}ics(l.querySelector("b+br")?l.querySelectorAll("b")[1].textContent:l.querySelector("div[style] b").textContent,d,h);return}
  const dl=e.target.closest(".del");if(dl){const it=dl.parentElement.tagName=="TD"?dl.closest("tr"):dl.parentElement;it.remove();salvar();return}
  const b=e.target.closest("main button, main .cx.new");if(!b||b.onclick)return;const sec=(b.closest("section")||{}).id;const k=sec+"|"+b.textContent.trim();if(ACOES[k]){e.stopPropagation();ACOES[k](b)}
 },true);
