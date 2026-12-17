@@ -482,6 +482,7 @@ textarea{width:100%;border:0;background:var(--papel);border-radius:10px;padding:
       <input id="pw" type="password" autocomplete="current-password" placeholder="senha" aria-label="Senha">
       <div class="row"><button class="b-soft" id="back">Voltar</button><button class="b-fuc" id="go">Entrar</button></div>
       <button id="trocaModo" style="margin-top:12px;font-size:13px;color:var(--fucsia);font-weight:700">Primeira vez? Criar minha conta</button>
+      <button id="esqueci" style="margin-top:6px;font-size:13px;color:var(--muted);text-decoration:underline">Esqueci minha senha</button>
       <div id="pwErr" style="color:#b3261e;font-size:13px;margin-top:8px;min-height:18px"></div>
     </div>
   </div>
@@ -995,7 +996,20 @@ let ultimaEdicao=0;document.addEventListener("input",()=>ultimaEdicao=Date.now()
 async function puxar(){if(!SB||!user||Date.now()-ultimaEdicao<4000||document.querySelector("#addBox.on"))return;const {data}=await SB.from("juju_planner_docs").select("data,updated_at").eq("user_id",user.id).maybeSingle();if(data&&data.data&&data.updated_at!==window._ultimoSync){window._ultimoSync=data.updated_at;aplicar(data.data);lsSet(LS,JSON.stringify(data.data))}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)puxar()});window.addEventListener("focus",puxar);setInterval(puxar,15000);
 function erro(m){$("#pwErr").textContent=m;const c=document.querySelector(".pwcard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
-async function entrar(){const em=$("#em").value.trim(),pw=$("#pw").value;$("#pwErr").textContent="";
+async function novaSenha(){const pw=$("#pw").value;$("#pwErr").textContent="";
+ if(pw.length<6){erro("A senha precisa ter pelo menos 6 caracteres.");return}
+ $("#go").disabled=true;$("#go").textContent="…";
+ try{const {data,error}=await SB.auth.updateUser({password:pw});if(error)throw error;user=data.user;history.replaceState(null,"",location.pathname);setModo("entrar");$("#pw").value="";await carregarNuvem();abrirCaderno()}
+ catch(e){erro("Não deu certo: "+e.message)}
+ finally{$("#go").disabled=false;$("#go").textContent="Salvar senha"}}
+$("#esqueci").onclick=async()=>{const em=$("#em").value.trim();$("#pwErr").style.color="#b3261e";
+ if(!SB){erro("Sem internet. Conecte e tente de novo.");return}
+ if(!em){erro("Escreva seu e-mail acima e toque de novo em Esqueci minha senha.");return}
+ const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin});
+ if(error){erro("Não deu certo: "+error.message);return}
+ $("#pwErr").style.color="#2e7d32";$("#pwErr").textContent="Enviamos um link para o seu e-mail. Abra o e-mail (olhe também o spam), toque no link e escolha uma nova senha."};
+if(SB)SB.auth.onAuthStateChange((ev)=>{if(ev==="PASSWORD_RECOVERY"){modo="nova";$("#pwbox").classList.add("on");$("#pwMsg").textContent="Escolha a sua nova senha";$("#em").style.display="none";$("#trocaModo").style.display="none";$("#esqueci").style.display="none";$("#back").style.display="none";$("#go").textContent="Salvar senha";$("#pw").value="";$("#pw").autocomplete="new-password"}});
+async function entrar(){if(modo==="nova")return novaSenha();const em=$("#em").value.trim(),pw=$("#pw").value;$("#pwErr").textContent="";
  if(!SB){erro("Sem internet. Conecte e tente de novo.");return}
  if(!em||pw.length<6){erro("Preencha o e-mail e uma senha de pelo menos 6 caracteres.");return}
  $("#go").disabled=true;$("#go").textContent="…";
